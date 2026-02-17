@@ -1,0 +1,261 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asset Pipeline Pro — WebP Converter & BG Remover</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <div class="logo">
+          <div class="logo-glyph">
+            <svg viewBox="0 0 28 28" fill="none">
+              <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 18V10l3 4 3-4v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M18 10v8l2-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="logo-text-group">
+            <span class="logo-text">Asset<span class="logo-accent">Pipeline</span></span>
+            <span class="logo-badge">GAME DEV TOOLS</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-right">
+        <button class="theme-toggle" id="themeToggle" title="Alternar tema">
+          <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+          <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- ── Tab Navigation ── -->
+    <nav class="tab-nav">
+      <div class="tab-nav-inner">
+        <button class="tab-btn active" data-tab="webp">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V7.5L14.5 2z"/><polyline points="14,2 14,8 20,8"/><path d="M8 13l2 2 4-4"/></svg>
+          Converter para WebP
+        </button>
+        <button class="tab-btn" data-tab="bgremove">
+          <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2H5z"/><path d="M9 3v18M3 9h18"/><circle cx="15" cy="15" r="3"/></svg>
+          Remover Fundo (One-Click)
+        </button>
+        <div class="tab-indicator" id="tabIndicator"></div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== MAIN: TAB PANELS ===== -->
+  <main class="main">
+
+    <!-- ======================================================= -->
+    <!-- TAB 1: WebP CONVERTER (preserved from original)       -->
+    <!-- ======================================================= -->
+    <div class="tab-panel active" id="panel-webp">
+
+      <!-- Info banner -->
+      <div class="info-banner">
+        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <p>Conversão 100% local no navegador. Nenhuma imagem é enviada para servidores externos. Seus arquivos permanecem privados.</p>
+      </div>
+
+      <!-- Upload Section -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">
+            <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            Upload de Imagens
+          </h2>
+        </div>
+        <div class="drop-zone" id="wDropZone">
+          <div class="drop-zone-content">
+            <div class="drop-zone-icon-wrap"><svg class="drop-zone-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="8" width="40" height="32" rx="4"/><path d="M4 32l10-10 8 8 8-12 14 14"/><circle cx="16" cy="18" r="3"/></svg></div>
+            <p class="drop-zone-text">Arraste e solte suas imagens aqui</p>
+            <p class="drop-zone-hint">ou selecione abaixo</p>
+            <div class="drop-zone-actions">
+              <button class="btn btn-primary" id="wSelectFiles"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V7.5L14.5 2z"/><polyline points="14,2 14,8 20,8"/></svg> Arquivos</button>
+              <button class="btn btn-outline" id="wSelectFolder"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg> Pasta</button>
+            </div>
+            <input type="file" id="wFileInput" multiple accept="image/jpeg,image/png" hidden>
+            <input type="file" id="wFolderInput" multiple accept="image/jpeg,image/png" webkitdirectory hidden>
+            <p class="drop-zone-formats">JPEG, PNG — sem limite</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- File List -->
+      <section class="section" id="wFileSection" hidden>
+        <div class="section-header">
+          <h2 class="section-title"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13,2 13,9 20,9"/></svg> Arquivos <span class="badge" id="wFileCount">0</span></h2>
+          <div class="section-actions">
+            <span class="meta-label" id="wTotalSize"></span>
+            <button class="btn btn-ghost btn-sm" id="wClearAll"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg> Limpar Tudo</button>
+          </div>
+        </div>
+        <div class="file-list" id="wFileList"></div>
+      </section>
+
+      <!-- Settings -->
+      <section class="section" id="wSettingsSection" hidden>
+        <div class="section-header"><h2 class="section-title"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg> Configurações</h2></div>
+        <div class="settings-grid">
+          <!-- Presets -->
+          <div class="setting-card setting-card-wide">
+            <div class="setting-card-header"><svg class="setting-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg><span>Preset</span></div>
+            <div class="preset-grid" id="wPresetGrid">
+              <button class="preset-btn active" data-preset="custom"><span class="preset-icon">&#9881;&#65039;</span><span class="preset-name">Custom</span><span class="preset-desc">Manual</span></button>
+              <button class="preset-btn" data-preset="sprites"><span class="preset-icon">&#127918;</span><span class="preset-name">Sprites</span><span class="preset-desc">Q88 Alpha</span></button>
+              <button class="preset-btn" data-preset="ui"><span class="preset-icon">&#129513;</span><span class="preset-name">UI</span><span class="preset-desc">Q95 Lossless</span></button>
+              <button class="preset-btn" data-preset="artwork"><span class="preset-icon">&#128444;&#65039;</span><span class="preset-name">Artwork</span><span class="preset-desc">Q82 Lossy</span></button>
+              <button class="preset-btn" data-preset="backgrounds"><span class="preset-icon">&#127748;</span><span class="preset-name">BGs</span><span class="preset-desc">Q78</span></button>
+            </div>
+          </div>
+          <!-- Quality -->
+          <div class="setting-card">
+            <div class="setting-card-header"><svg class="setting-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10M18 20V4M6 20v-4"/></svg><span>Qualidade</span><span class="setting-value" id="wQualityVal">90</span></div>
+            <input type="range" id="wQualitySlider" class="slider" min="1" max="100" value="90">
+            <div class="slider-labels"><span>Menor tamanho</span><span>Maior qualidade</span></div>
+            <div class="setting-divider"></div>
+            <label class="toggle-row"><div class="toggle-info"><span class="toggle-label">Auto Quality</span><span class="toggle-desc">Binary search inteligente</span></div><div class="toggle"><input type="checkbox" id="wAutoQ"><span class="toggle-track"></span></div></label>
+          </div>
+          <!-- Compression mode -->
+          <div class="setting-card">
+            <div class="setting-card-header"><svg class="setting-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="5" width="22" height="14" rx="7"/><circle cx="8" cy="12" r="3"/></svg><span>Compressão</span></div>
+            <div class="toggle-group">
+              <label class="toggle-row"><div class="toggle-info"><span class="toggle-label">Lossless</span><span class="toggle-desc">Sem perda</span></div><div class="toggle"><input type="checkbox" id="wLossless"><span class="toggle-track"></span></div></label>
+              <label class="toggle-row"><div class="toggle-info"><span class="toggle-label">Transparência</span><span class="toggle-desc">Preserva alfa (PNG)</span></div><div class="toggle"><input type="checkbox" id="wAlpha" checked><span class="toggle-track"></span></div></label>
+            </div>
+          </div>
+          <!-- Resize -->
+          <div class="setting-card">
+            <div class="setting-card-header"><svg class="setting-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15,3 21,3 21,9"/><polyline points="9,21 3,21 3,15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg><span>Resize</span></div>
+            <label class="toggle-row"><div class="toggle-info"><span class="toggle-label">Redimensionar</span><span class="toggle-desc">Resize antes da conversão</span></div><div class="toggle"><input type="checkbox" id="wResizeOn"><span class="toggle-track"></span></div></label>
+            <div class="resize-fields" id="wResizeFields" hidden>
+              <div class="resize-inputs">
+                <div class="input-group"><label class="input-label" for="wResW">Largura</label><input type="number" id="wResW" class="input-field" placeholder="1024" min="1" max="8192"></div>
+                <button class="resize-lock active" id="wResLock" title="Manter proporção"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></button>
+                <div class="input-group"><label class="input-label" for="wResH">Altura</label><input type="number" id="wResH" class="input-field" placeholder="1024" min="1" max="8192"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Convert -->
+      <section class="section convert-section" id="wConvertSection" hidden>
+        <button class="btn btn-convert" id="wConvertBtn" disabled>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21"/></svg>
+          <span id="wConvertText">INICIAR CONVERSÃO</span>
+        </button>
+        <div class="progress-container" id="wProgressWrap" hidden>
+          <div class="progress-bar"><div class="progress-fill" id="wProgressFill"></div></div>
+          <p class="progress-text" id="wProgressText">Convertendo...</p>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section class="section" id="wResultsSection" hidden>
+        <div class="section-header">
+          <h2 class="section-title"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg> Resultados <span class="badge badge-success" id="wResultsCount">0</span></h2>
+          <div class="section-actions">
+            <span class="meta-label" id="wSavedLabel"></span>
+            <button class="btn btn-primary btn-sm" id="wDownloadAll"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download All (ZIP)</button>
+          </div>
+        </div>
+        <div class="results-summary" id="wSummary"></div>
+        <div class="results-list" id="wResultsList"></div>
+      </section>
+    </div>
+
+    <!-- ======================================================= -->
+    <!-- TAB 2: BACKGROUND REMOVER                              -->
+    <!-- ======================================================= -->
+    <div class="tab-panel" id="panel-bgremove">
+
+      <div class="info-banner info-banner-accent">
+        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        <div>
+          <p><strong>Remoção de fundo com IA local em um clique</strong> — upload, clique em remover e baixe PNG transparente. Nenhuma imagem é enviada para servidores.</p>
+          <p class="info-sub">Refinamento de borda e limpeza de halo são aplicados automaticamente para sprites, ícones e logos.</p>
+        </div>
+      </div>
+
+      <div class="model-status" id="bgModelStatus">
+        <div class="model-status-inner">
+          <svg class="model-status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-6.219-8.56"/><polyline points="21,3 21,9 15,9"/></svg>
+          <div class="model-status-text">
+            <span class="model-status-title" id="bgModelTitle">Modelo pronto para inicializar</span>
+            <span class="model-status-desc" id="bgModelDesc">O modelo ONNX carrega automaticamente ao clicar em Remover Fundo.</span>
+          </div>
+          <button class="btn btn-primary btn-sm" id="bgLoadModelBtn" hidden>Tentar novamente</button>
+        </div>
+        <div class="progress-bar model-progress" id="bgModelProgress" hidden><div class="progress-fill" id="bgModelProgressFill"></div></div>
+      </div>
+
+      <section class="section">
+        <div class="section-header"><h2 class="section-title"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/></svg> Upload de Imagens</h2></div>
+        <div class="drop-zone" id="bgDropZone">
+          <div class="drop-zone-content">
+            <div class="drop-zone-icon-wrap"><svg class="drop-zone-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="8" width="40" height="32" rx="4"/><circle cx="24" cy="24" r="8"/><path d="M24 16v16M16 24h16" stroke-width="1.2"/></svg></div>
+            <p class="drop-zone-text">Arraste suas imagens para remover o fundo</p>
+            <div class="drop-zone-actions">
+              <button class="btn btn-primary" id="bgSelectFiles"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V7.5L14.5 2z"/><polyline points="14,2 14,8 20,8"/></svg> Selecionar Arquivos</button>
+            </div>
+            <input type="file" id="bgFileInput" multiple accept="image/jpeg,image/png" hidden>
+            <p class="drop-zone-formats">JPEG, PNG</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="bgFileSection" hidden>
+        <div class="section-header">
+          <h2 class="section-title"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13,2 13,9 20,9"/></svg> Arquivos <span class="badge" id="bgFileCount">0</span></h2>
+          <div class="section-actions"><button class="btn btn-ghost btn-sm" id="bgClearAll"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg> Limpar</button></div>
+        </div>
+        <div class="file-list" id="bgFileList"></div>
+      </section>
+
+      <section class="section" id="bgAutoSection" hidden>
+        <div class="setting-card">
+          <div class="setting-card-header"><svg class="setting-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M3 12h18"/><path d="M5 5l14 14"/></svg><span>Refinamento Automático Ativo</span></div>
+          <p class="section-subtitle">Sem ajustes manuais. O sistema aplica detecção de halo, limpeza de borda adaptativa e correção de cor ponderada por alpha automaticamente.</p>
+        </div>
+      </section>
+
+      <section class="section convert-section" id="bgProcessSection" hidden>
+        <button class="btn btn-convert btn-convert-accent" id="bgProcessBtn" disabled>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21"/></svg>
+          <span id="bgProcessText">REMOVER FUNDO</span>
+        </button>
+        <div class="progress-container" id="bgProgressWrap" hidden>
+          <div class="progress-bar"><div class="progress-fill" id="bgProgressFill"></div></div>
+          <p class="progress-text" id="bgProgressText">Preparando processamento...</p>
+          <p class="progress-text" id="bgFeedback"></p>
+        </div>
+      </section>
+
+      <section class="section" id="bgResultsSection" hidden>
+        <div class="section-header">
+          <h2 class="section-title"><svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg> Resultados <span class="badge badge-success" id="bgResultsCount">0</span></h2>
+          <div class="section-actions"><button class="btn btn-primary btn-sm" id="bgDownloadAll"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download All (ZIP)</button></div>
+        </div>
+        <div class="results-list bg-results-list" id="bgResultsList"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>Asset Pipeline Pro &mdash; Ferramentas 100% locais para game dev. Nenhum arquivo sai do seu navegador.</p>
+  </footer>
+
+  <!-- Dependencies -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
